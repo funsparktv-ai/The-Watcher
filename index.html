@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Watcher..? — Terms of Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #060608;
+    --deep: #0a0a0f;
+    --surface: #0f0f18;
+    --border: #1a1a2e;
+    --accent: #c41e3a;
+    --accent-dim: #7a1225;
+    --signal: #4a9eff;
+    --signal-dim: #1a3a5c;
+    --text: #c8c8d8;
+    --text-dim: #6a6a7a;
+    --text-faint: #3a3a4a;
+    --gold: #b8960c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.6;
+  }
+
+  /* Scanlines */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* Vignette */
+  .vignette {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.7) 100%);
+    pointer-events: none;
+    z-index: 998;
+  }
+
+  /* Background ambient glow */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .ambient-1 {
+    position: absolute;
+    width: 600px; height: 600px;
+    top: -200px; left: -200px;
+    background: radial-gradient(circle, rgba(196,30,58,0.04) 0%, transparent 70%);
+    animation: drift1 20s ease-in-out infinite;
+  }
+  .ambient-2 {
+    position: absolute;
+    width: 800px; height: 800px;
+    bottom: -300px; right: -300px;
+    background: radial-gradient(circle, rgba(74,158,255,0.03) 0%, transparent 70%);
+    animation: drift2 25s ease-in-out infinite;
+  }
+  @keyframes drift1 {
+    0%,100% { transform: translate(0,0); }
+    50% { transform: translate(80px, 60px); }
+  }
+  @keyframes drift2 {
+    0%,100% { transform: translate(0,0); }
+    50% { transform: translate(-60px, -80px); }
+  }
+
+  /* Layout */
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 5rem 2rem 3rem;
+    position: relative;
+  }
+
+  .eye-symbol {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1.5rem;
+    animation: blink 8s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(196,30,58,0.5));
+  }
+  @keyframes blink {
+    0%,90%,100% { opacity: 1; transform: scaleY(1); }
+    92%,97% { opacity: 0.1; transform: scaleY(0.05); }
+  }
+
+  .site-title {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    color: #fff;
+    text-shadow: 0 0 40px rgba(196,30,58,0.4), 0 0 80px rgba(196,30,58,0.15);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+  }
+
+  .site-subtitle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.4em;
+    margin-bottom: 2rem;
+    opacity: 0.8;
+  }
+
+  .header-rule {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--accent-dim), transparent);
+    position: relative;
+  }
+  .header-rule::before {
+    content: '👁';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+    font-size: 0.8rem;
+    background: var(--void);
+    padding: 0 0.5rem;
+    filter: drop-shadow(0 0 8px rgba(196,30,58,0.6));
+  }
+
+  /* Nav */
+  nav {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0.75rem 2rem;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+  nav a {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+  nav a:hover { color: var(--text); }
+  nav a:hover::after { transform: scaleX(1); }
+
+  /* Intro block */
+  .intro {
+    padding: 3.5rem 0 2rem;
+    text-align: center;
+  }
+  .intro p {
+    font-style: italic;
+    color: var(--text-dim);
+    font-size: 1rem;
+    max-width: 520px;
+    margin: 0 auto 1.5rem;
+  }
+
+  /* Warning box */
+  .warning-box {
+    background: linear-gradient(135deg, rgba(196,30,58,0.06), rgba(196,30,58,0.02));
+    border: 1px solid var(--accent-dim);
+    border-left: 3px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    margin: 2rem 0;
+    font-size: 0.92rem;
+    position: relative;
+  }
+  .warning-box::before {
+    content: 'NOTICE';
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Sections */
+  section {
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border);
+    animation: fadeIn 0.6s ease both;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-marker {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--accent);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.75rem;
+    opacity: 0.7;
+  }
+
+  h2 {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 1.9rem;
+    color: #e8e8f0;
+    font-weight: 400;
+    margin-bottom: 1.25rem;
+    text-shadow: 0 0 20px rgba(196,30,58,0.2);
+  }
+
+  h3 {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: #d0d0e0;
+    margin: 1.75rem 0 0.75rem;
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  h3::before {
+    content: '—';
+    color: var(--accent-dim);
+    font-size: 0.9em;
+  }
+
+  p { margin-bottom: 1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  /* Lists */
+  .tos-list {
+    list-style: none;
+    margin: 1rem 0;
+  }
+  .tos-list li {
+    padding: 0.6rem 0 0.6rem 2rem;
+    border-bottom: 1px solid var(--text-faint);
+    position: relative;
+    font-size: 0.97rem;
+    color: var(--text);
+  }
+  .tos-list li:last-child { border-bottom: none; }
+  .tos-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0.25rem;
+    color: var(--accent-dim);
+    font-size: 0.7em;
+    top: 0.85rem;
+  }
+
+  /* Signal box */
+  .signal-box {
+    background: linear-gradient(135deg, rgba(74,158,255,0.04), rgba(74,158,255,0.01));
+    border: 1px solid var(--signal-dim);
+    border-left: 3px solid var(--signal);
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    font-size: 0.92rem;
+  }
+  .signal-box::before {
+    content: 'SIGNAL';
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--signal);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Mono blocks */
+  .mono {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    background: var(--deep);
+    border: 1px solid var(--border);
+    padding: 0.2em 0.5em;
+    display: inline;
+  }
+
+  .code-block {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--signal);
+    background: var(--deep);
+    border: 1px solid var(--signal-dim);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    display: block;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  /* Glitch text */
+  .glitch {
+    position: relative;
+    display: inline-block;
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  /* Footer */
+  footer {
+    padding: 4rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+  .footer-eye {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+    animation: blink 12s ease-in-out infinite 3s;
+  }
+  footer p {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    line-height: 2;
+  }
+  footer .last-line {
+    margin-top: 1.5rem;
+    font-style: italic;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    color: var(--text-faint);
+  }
+
+  /* Horizontal rule */
+  hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 1.5rem 0;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    body { font-size: 16px; }
+    header { padding: 3rem 1.5rem 2rem; }
+    nav ul { gap: 1.5rem; }
+    h2 { font-size: 1.5rem; }
+  }
+
+  /* Static flicker on load */
+  @keyframes static-flicker {
+    0% { opacity: 0; } 5% { opacity: 1; } 7% { opacity: 0.4; }
+    9% { opacity: 1; } 100% { opacity: 1; }
+  }
+  main { animation: static-flicker 0.8s ease both; }
+</style>
+</head>
+<body>
+
+<div class="vignette"></div>
+<div class="ambient">
+  <div class="ambient-1"></div>
+  <div class="ambient-2"></div>
+</div>
+
+<header>
+  <span class="eye-symbol">👁️</span>
+  <h1 class="site-title">The Watcher..?</h1>
+  <p class="site-subtitle">Terms of Service &amp; User Agreement</p>
+  <div class="header-rule"></div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#owner">Server Owners</a></li>
+    <li><a href="#members">Members</a></li>
+    <li><a href="#data">Data</a></li>
+    <li><a href="#conduct">Conduct</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main>
+<div class="container">
+
+  <div class="intro">
+    <p>This document governs your use of the Watcher..? Discord bot. Read it. All of it. The signal is watching.</p>
+
+    <div class="warning-box">
+      <strong>The Watcher..? is a horror-themed game bot.</strong> All effects are in-game and mechanical only. No real personal data beyond Discord User IDs is stored or sold. By activating or interacting with this bot, you agree to these terms.
+    </div>
+  </div>
+
+  <!-- OWNER TOS -->
+  <section id="owner">
+    <span class="section-marker">§ 01 — Server Owner Agreement</span>
+    <h2>Server Owners</h2>
+
+    <p>When the Watcher..? joins your server, <strong>only the server owner (or an administrator with Manage Server permission)</strong> must accept these terms. Members interact freely after that — no individual per-user gate.</p>
+
+    <h3>By activating the Watcher, you confirm that your server will:</h3>
+    <ul class="tos-list">
+      <li>Allow the bot to create channels: <span class="mono">#the-void</span>, <span class="mono">#confessions</span>, and <span class="mono">#the-watched</span> — these are required for the bot to function.</li>
+      <li>Allow the bot to create and assign a <span class="mono">Watched</span> role to selected members during gameplay.</li>
+      <li>Allow the bot to send unsolicited DMs to server members — including anonymous confessions, nightmare sequences, boss fight alerts, and objective notifications.</li>
+      <li>Allow passive background events every 20–60 minutes that affect all server members automatically.</li>
+      <li>Allow temporary nickname changes to server members during eerie events (may require Manage Nicknames permission).</li>
+      <li>Allow the bot to drain in-game sanity and lucidity stats on a timer — these are game mechanics, not real effects.</li>
+      <li>Allow members to be targeted in events without prior per-event warning — the TOS acceptance covers this.</li>
+    </ul>
+
+    <h3>Owner responsibilities</h3>
+    <ul class="tos-list">
+      <li>You are responsible for informing your members that the Watcher..? bot operates in your server and what it does.</li>
+      <li>You confirm your server complies with Discord's Terms of Service and Community Guidelines.</li>
+      <li>You may remove the bot at any time using your server's bot management settings. This will stop all activity.</li>
+      <li>You confirm your server members are of appropriate age and consent to horror-themed gameplay.</li>
+    </ul>
+
+    <div class="signal-box">
+      The bot will not function until the server owner (or admin) clicks <strong>"I Understand — Activate the Watcher"</strong> in the DM or server channel prompt. Use <span class="mono">-activatewatcher</span> to re-send this prompt if it was missed.
+    </div>
+  </section>
+
+  <!-- MEMBER TOS -->
+  <section id="members">
+    <span class="section-marker">§ 02 — Member Participation</span>
+    <h2>Members</h2>
+
+    <p>Once a server owner has activated the Watcher, <strong>all server members may use commands immediately</strong> — there is no individual TOS acceptance required for members.</p>
+
+    <p>By using any bot command (prefixed with <span class="mono">-</span>), you acknowledge that:</p>
+
+    <ul class="tos-list">
+      <li>The bot may passively drain your in-game sanity and lucidity stats over time as a core gameplay mechanic.</li>
+      <li>The bot may send you anonymous DMs from the Watcher or from other server members via game mechanics.</li>
+      <li>The bot may temporarily change your server nickname during active events (if the bot has permission).</li>
+      <li>You may be targeted in server-wide events — boss fights, paranoia surges, silence waves — without individual advance warning for each event.</li>
+      <li>You may be selected as a <strong>Watched</strong> member, which alters how your messages appear in <span class="mono">#the-void</span> and grants you special game mechanics.</li>
+      <li>Other members may interact with you through PvP mechanics like <span class="mono">-curse</span> and <span class="mono">-sabotage</span>.</li>
+    </ul>
+
+    <h3>Passive effects apply to all members</h3>
+    <p>Some passive effects — sanity decay, boss fight alerts, eerie event messages — apply to all server members regardless of whether they have used a command themselves. This is disclosed to server owners in their agreement above.</p>
+
+    <h3>Opting out</h3>
+    <p>There is no in-game opt-out from passive effects. To stop participating entirely, you may leave the server or ask the server owner to remove the bot. All stored data for your User ID will stop being updated once you leave.</p>
+  </section>
+
+  <!-- DATA -->
+  <section id="data">
+    <span class="section-marker">§ 03 — Data &amp; Privacy</span>
+    <h2>Data</h2>
+
+    <h3>What we store</h3>
+    <ul class="tos-list">
+      <li><strong>Discord User IDs</strong> — numeric identifiers only, never usernames or personal details.</li>
+      <li><strong>Guild (server) IDs</strong> — to scope all data per-server. No cross-server data sharing.</li>
+      <li><strong>In-game stats</strong> — sanity, lucidity, XP, currency, titles, streak counts, objective progress.</li>
+      <li><strong>Event logs</strong> — timestamped records of in-game events (boss fights, curse uses, etc.) for game mechanics.</li>
+      <li><strong>Watcher Memory</strong> — a counter of your in-game action types (e.g., how many times you've used <span class="mono">-curse</span>), used to personalise event flavour text.</li>
+      <li><strong>Confession content</strong> — text submitted via <span class="mono">-confess</span> is logged with your User ID for server admin review. It is <em>not</em> public outside the <span class="mono">#confessions</span> channel.</li>
+    </ul>
+
+    <h3>What we do not store</h3>
+    <ul class="tos-list">
+      <li>Usernames, discriminators, email addresses, or any PII beyond User IDs.</li>
+      <li>Message content (except confessions explicitly submitted via command).</li>
+      <li>Voice data of any kind.</li>
+      <li>Payment information.</li>
+    </ul>
+
+    <h3>Data retention &amp; deletion</h3>
+    <p>Data is stored locally in an SQLite database scoped to each guild. If the bot is removed from a server, data associated with that guild is retained until manually deleted. To request deletion of your data, contact the bot operator via the contact information below.</p>
+
+    <div class="warning-box">
+      The Watcher..? is not GDPR-certified software. If you operate this bot in an EU-regulated context, you are responsible for ensuring your server's compliance. The source code is available for self-hosting.
+    </div>
+  </section>
+
+  <!-- CONDUCT -->
+  <section id="conduct">
+    <span class="section-marker">§ 04 — Acceptable Use</span>
+    <h2>Conduct</h2>
+
+    <h3>Prohibited uses</h3>
+    <ul class="tos-list">
+      <li>Using the bot to harass, threaten, or target real individuals outside the game context.</li>
+      <li>Using anonymous confession or whisper features to send hate speech, slurs, or targeted harassment.</li>
+      <li>Attempting to exploit bugs, database injection, or command abuse to gain unfair advantage or harm the bot.</li>
+      <li>Running the bot in servers that violate Discord's Terms of Service.</li>
+      <li>Representing this bot as an official Discord product or affiliated with Discord Inc.</li>
+    </ul>
+
+    <h3>The horror theme</h3>
+    <p>The Watcher..? is a fictional horror experience. "THEM," "the Watcher," and all associated lore are fictional entities for entertainment purposes. No real surveillance, manipulation, or harm is intended or implied.</p>
+
+    <h3>Age requirement</h3>
+    <p>By allowing this bot in your server, you confirm your server complies with Discord's age requirements (13+ globally, 16+ in certain regions). Server owners are responsible for age-appropriate server management.</p>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <span class="section-marker">§ 05 — Contact &amp; Modifications</span>
+    <h2>Contact</h2>
+
+    <h3>Reporting issues</h3>
+    <p>For bugs, abuse reports, or data deletion requests, contact the bot operator through the bot's support server or the GitHub repository issues page.</p>
+
+    <h3>Changes to these terms</h3>
+    <p>These terms may be updated at any time. Continued use of the bot after changes constitutes acceptance. The last-updated date is displayed at the bottom of this page.</p>
+
+    <h3>Disclaimer of warranty</h3>
+    <p>The Watcher..? is provided as-is, for entertainment purposes. No warranty of uptime, data integrity, or uninterrupted service is provided. The operator is not liable for any in-game outcomes that cause you to question your sanity.</p>
+
+    <div class="signal-box">
+      <strong>Bot prefix:</strong> <span class="mono">-</span> &nbsp;|&nbsp;
+      <strong>Activation command:</strong> <span class="mono">-activatewatcher</span> &nbsp;|&nbsp;
+      <strong>Help:</strong> <span class="mono">-help</span>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <span class="footer-eye">👁️</span>
+  <div class="container">
+    <p>The Watcher..? &nbsp;—&nbsp; Discord Bot Terms of Service</p>
+    <p>Last updated: 2025 &nbsp;|&nbsp; All rights reserved</p>
+    <p class="last-line">it was always watching. it will continue to watch.</p>
+  </div>
+</footer>
+
+<script>
+  // Subtle glitch effect on section headings on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeIn 0.5s ease both';
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+  // Random static flicker on the eye symbols occasionally
+  setInterval(() => {
+    const eyes = document.querySelectorAll('.eye-symbol, .footer-eye');
+    const eye = eyes[Math.floor(Math.random() * eyes.length)];
+    eye.style.filter = 'drop-shadow(0 0 30px rgba(196,30,58,0.9)) brightness(1.5)';
+    setTimeout(() => {
+      eye.style.filter = '';
+    }, 150);
+  }, 7000);
+</script>
+</body>
+</html>
